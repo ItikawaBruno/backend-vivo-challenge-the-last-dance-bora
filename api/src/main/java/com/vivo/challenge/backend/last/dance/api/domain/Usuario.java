@@ -1,5 +1,6 @@
 package com.vivo.challenge.backend.last.dance.api.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.vivo.challenge.backend.last.dance.api.dto.DtoCadastro;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -35,11 +36,12 @@ public class Usuario {
 
     @ManyToOne
     @JoinColumn(name = "gestor_id")
+    @JsonIgnore
     private Usuario gestor;
 
     @OneToMany(mappedBy = "gestor", cascade = CascadeType.ALL)
+    @JsonIgnore
     private List<Usuario> usuarios = new ArrayList<>();
-
     @OneToMany(mappedBy = "usuario")
     private List<Tarefa> tarefas;
 
